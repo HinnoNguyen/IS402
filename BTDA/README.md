@@ -11,7 +11,7 @@
 | `src/intent_model.py` | Đóng gói model dạng MLflow pyfunc (trả về nhãn + độ tin cậy) |
 | `azureml/` | YAML cho Azure ML: datastore, compute cluster, component, pipeline ETL, schedule |
 | `genai/` | GenAIOps: tài liệu điều khoản thẻ (RAG), AI Search index, Prompt Flow chatbot, evaluation, Content Safety – xem [genai/README.md](genai/README.md) |
-| `app/` | Web demo (FastAPI + HTML/JS): trang phân loại và trang chat gọi 2 endpoint, script đo độ trễ theo region – xem [app/README.md](app/README.md) |
+| `app/` | Web demo (FastAPI + HTML/JS): trang phân loại và trang chat gọi 2 endpoint, nút 👍/👎 ghi phản hồi vào Cosmos DB, script đo độ trễ theo region – xem [app/README.md](app/README.md) |
 | `../.github/workflows/` | CI/CD bằng GitHub Actions: `ci.yml` (train + quality gate, test web), `cd.yml` (train trên Azure ML → đăng ký model → deploy blue/green) – xem mục CI/CD bên dưới |
 
 ## Tài nguyên Azure (region `japaneast`)
@@ -27,6 +27,7 @@
 | Azure AI Services (GenAI) | `ais-credit-assistant` – deployment `gpt-4.1-mini`, `text-embedding-3-small` |
 | Azure AI Search (Free) | `srch-credit-assistant` – index `credit-card-policy` |
 | Foundry hub / project | `hub-credit-assistant` / `proj-credit-assistant` – flow `credit-assistant-rag` |
+| Cosmos DB for NoSQL (Free tier) | `cosmos-credit-23520121` – database `credit-assistant`, container `feedback` (partition key `/session_id`), truy cập bằng Entra ID (RBAC), không dùng key |
 | App Service (web demo) | `app-credit-assistant-is402` trên plan `plan-credit-assistant` (Linux F1, miễn phí) – https://app-credit-assistant-is402.azurewebsites.net |
 
 ## Chạy trên máy

@@ -9,7 +9,7 @@ Web gồm 2 trang, cùng gọi qua backend FastAPI. Backend giữ key của endp
 
 Nút 👍/👎 dưới mỗi câu trả lời gọi `POST /api/feedback` → Cosmos DB (T39, xem mục bên dưới).
 
-`GET /api/health` cho biết từng phần (`classifier`, `chat`, `feedback`) đang chạy `live` (gọi Azure) hay `mock`. Tài liệu API tự sinh: `/api/docs`.
+`GET /api/health` cho biết từng phần (`classifier`, `chat`, `feedback`) đang chạy `live` (gọi Azure) hay `mock`. `live` (badge **Azure**) chỉ có nghĩa là đã điền URL, **không** có nghĩa endpoint đang có deployment. Endpoint rỗng thì trang tương ứng báo *"Endpoint … trả lỗi HTTP 404"* (xem [Trước buổi demo](#trước-buổi-demo)). Tài liệu API tự sinh: `/api/docs`.
 
 ```text
 Trình duyệt ──fetch JSON──► FastAPI (main.py) ──HTTPS + key──► Azure ML online endpoint (phân loại)
@@ -136,6 +136,23 @@ Backend giới hạn 30 lần gửi mỗi phút cho mỗi IP, để tránh spam 
 
 Ảnh minh chứng T39: web có nút Thích/Không thích đã bấm, kèm bản ghi tương ứng trong Data Explorer.
 
+## Trước buổi demo
+
+Từ ngày 25/11/2026, 2 endpoint không còn deployment (đã xóa để tiết kiệm credit, endpoint vẫn giữ). Web và nút 👍/👎 vẫn chạy (gói Free). Trang Phân loại và trang Chat báo *"Endpoint classifier/chat trả lỗi HTTP 404"* cho tới khi bật lại.
+
+1. **Hẹn giờ trong nhóm.** Vũ bật `credit-intent-endpoint` (`azureml/deployment/deployment.yml`), Bằng bật `credit-assistant-chat` ([genai/README.md](../genai/README.md), bước 5). Mỗi deployment mất khoảng 10 phút, nên bật trước giờ quay ít nhất 15 phút.
+2. **Kiểm tra endpoint đã nhận traffic.** Kết quả phải khác rỗng, ví dụ `{"blue": 100}`. `{}` nghĩa là chưa có deployment:
+
+   ```powershell
+   az ml online-endpoint show -n credit-intent-endpoint -g rg-credit-assistant -w mlw-credit-assistant --query traffic
+   az ml online-endpoint show -n credit-assistant-chat -g rg-credit-assistant -w proj-credit-assistant --query traffic
+   ```
+
+3. **Đánh thức web.** Mở https://app-credit-assistant-is402.azurewebsites.net/api/health trước 1–2 phút (gói F1 ngủ sau khoảng 20 phút không có truy cập), rồi thử 1 câu ở mỗi trang.
+4. **Trong lúc quay:** không ai xóa hay deploy lại endpoint. Cần đổi gì thì báo nhóm trước.
+5. **Quay xong:** người bật xóa deployment, giữ endpoint (endpoint rỗng không tốn tiền, URL và key giữ nguyên nên không phải sửa `.env` hay deploy lại web). 3 deployment (phân loại blue + green, chatbot blue) chạy cùng lúc tốn khoảng 10 USD/ngày.
+
 ## Việc tiếp theo
 
-- **T39:** chụp ảnh Data Explorer (bản ghi feedback) cho báo cáo.
+- **T39 (tùy chọn):** chụp bản ghi `feedback` trong Data Explorer trên Portal, để thay ảnh truy vấn bằng SDK trong báo cáo.
+- **T51:** xóa web app và App Service plan (lệnh ở mục T40).
