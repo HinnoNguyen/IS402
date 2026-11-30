@@ -34,9 +34,9 @@
 <a name="thanhvien"></a>
 | STT    | MSSV          | Họ và Tên              | Github                                               | Email                   |
 |:------:|:-------------:|:-----------------------|:-----------------------------------------------------|:------------------------|
-| 1      |               |                        |                                                      |                         |
-| 2      |               |                        |                                                      |                         |
-| 3      |               |                        |                                                      |                         |
+| 1      | 23520121      | Nguyễn Gia Bảo         | [VN-Hugo](https://github.com/VN-Hugo)                | 23520121@gm.uit.edu.vn  |
+| 2      | 23521816      | Thái Văn Vũ            | [VuHT02](https://github.com/VuHT02)                  | 23521816@gm.uit.edu.vn  |
+| 3      | 23520090      | Phạm Bá Bằng           | [Bang3107](https://github.com/Bang3107)              | 23520090@gm.uit.edu.vn  |
 | 4      | 23520588      | Nguyễn Lan Hương       | [Hinno](https://github.com/HinnoNguyen)              | 23520588@gm.uit.edu.vn  |
 
 
@@ -50,5 +50,15 @@
 ## BÀI TẬP ĐỒ ÁN
 <a name="doan"></a>
 
-- Tên đề tài: 
-- [Đường dẫn tới thư mục](./BTDA)
+- Tên đề tài: **Bài tập 14 – Phân loại ý định & Trợ lý tín dụng (MLOps & GenAIOps trên Azure)**
+- [Đường dẫn tới thư mục](./BTDA) – hướng dẫn DataOps/MLOps: [BTDA/README.md](./BTDA/README.md), GenAIOps: [BTDA/genai/README.md](./BTDA/genai/README.md), web demo: [BTDA/app/README.md](./BTDA/app/README.md)
+- Video demo: [BTDA/videodemo.mp4](./BTDA/videodemo.mp4)
+- Slide thuyết trình: (cập nhật sau)
+- Web demo: https://app-credit-assistant-is402.azurewebsites.net (chỉ trả kết quả phân loại/chatbot khi nhóm bật endpoint)
+
+| Thành viên | Vai trò | Phạm vi |
+|:-----------|:--------|:--------|
+| Nguyễn Gia Bảo | Data Engineer | DataOps, hạ tầng Azure, phân quyền |
+| Thái Văn Vũ | ML Engineer | MLOps: Azure ML pipeline, model registry, endpoint phân loại (blue/green), giám sát drift |
+| Phạm Bá Bằng | GenAI Engineer | Chatbot RAG: AI Search, Prompt Flow, evaluation, Content Safety |
+| Nguyễn Lan Hương | App / DevOps / Báo cáo | Web demo, CI/CD, đo độ trễ, tổng hợp báo cáo |
