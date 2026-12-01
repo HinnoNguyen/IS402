@@ -53,7 +53,7 @@
 - Tên đề tài: **Bài tập 14 – Phân loại ý định & Trợ lý tín dụng (MLOps & GenAIOps trên Azure)**
 - [Đường dẫn tới thư mục](./BTDA) – hướng dẫn DataOps/MLOps: [BTDA/README.md](./BTDA/README.md), GenAIOps: [BTDA/genai/README.md](./BTDA/genai/README.md), web demo: [BTDA/app/README.md](./BTDA/app/README.md)
 - Video demo: [BTDA/videodemo.mp4](./BTDA/videodemo.mp4)
-- Slide thuyết trình: (cập nhật sau)
+- Slide thuyết trình: [Canva](https://www.canva.com/design/DAHcUMXz9Gs/jb7NGNNzwgz4rhXgPht0mw/edit)
 - Web demo: https://app-credit-assistant-is402.azurewebsites.net (chỉ trả kết quả phân loại/chatbot khi nhóm bật endpoint)
 
 | Thành viên | Vai trò | Phạm vi |
