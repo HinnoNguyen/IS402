@@ -138,7 +138,7 @@ Backend giới hạn 30 lần gửi mỗi phút cho mỗi IP, để tránh spam 
 
 ## Trước buổi demo
 
-Từ ngày 25/11/2026, 2 endpoint không còn deployment (đã xóa để tiết kiệm credit, endpoint vẫn giữ). Web và nút 👍/👎 vẫn chạy (gói Free). Trang Phân loại và trang Chat báo *"Endpoint classifier/chat trả lỗi HTTP 404"* cho tới khi bật lại.
+Để tiết kiệm credit, 2 endpoint chỉ có deployment trong buổi demo; ngoài giờ đó deployment bị xóa, endpoint vẫn giữ. Web và nút 👍/👎 luôn chạy (gói Free). Khi endpoint rỗng, trang Phân loại và trang Chat báo *"Endpoint classifier/chat trả lỗi HTTP 404"* cho tới khi bật lại.
 
 1. **Hẹn giờ trong nhóm.** Vũ bật `credit-intent-endpoint` (`azureml/deployment/deployment.yml`), Bằng bật `credit-assistant-chat` ([genai/README.md](../genai/README.md), bước 5). Mỗi deployment mất khoảng 10 phút, nên bật trước giờ quay ít nhất 15 phút.
 2. **Kiểm tra endpoint đã nhận traffic.** Kết quả phải khác rỗng, ví dụ `{"blue": 100}`. `{}` nghĩa là chưa có deployment:

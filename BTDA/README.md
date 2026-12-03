@@ -9,10 +9,14 @@
 | `src/data_prep.py` | ETL: kiểm tra chất lượng dữ liệu, làm sạch, gán nhãn, xuất `quality_report.json` |
 | `src/train.py` | Train 3 model (LogReg, LinearSVC, XGBoost), log MLflow, quality gate F1 > 0.85 |
 | `src/intent_model.py` | Đóng gói model dạng MLflow pyfunc (trả về nhãn + độ tin cậy) |
-| `azureml/` | YAML cho Azure ML: datastore, compute cluster, component, pipeline ETL, schedule |
+| `src/drift_monitor.py` | Giám sát drift (T41): so phân bố nhãn dự đoán với tập train bằng JSD/PSI, tỉ lệ từ lạ (tiếng lóng), vẽ `drift_dashboard.png` |
+| `azureml/` | YAML cho Azure ML: datastore, compute cluster, component, pipeline ETL, schedule, deployment blue/green, Model Monitoring (`monitoring/`) |
 | `genai/` | GenAIOps: tài liệu điều khoản thẻ (RAG), AI Search index, Prompt Flow chatbot, evaluation, Content Safety – xem [genai/README.md](genai/README.md) |
 | `app/` | Web demo (FastAPI + HTML/JS): trang phân loại và trang chat gọi 2 endpoint, nút 👍/👎 ghi phản hồi vào Cosmos DB, script đo độ trễ theo region – xem [app/README.md](app/README.md) |
 | `../.github/workflows/` | CI/CD bằng GitHub Actions: `ci.yml` (train + quality gate, test web), `cd.yml` (train trên Azure ML → đăng ký model → deploy blue/green) – xem mục CI/CD bên dưới |
+| `Báo cáo cuối kỳ Final.docx` | Báo cáo cuối kỳ của nhóm |
+| `Slide Final.pdf` | Slide thuyết trình |
+| `videodemo.mp4` | Video demo hệ thống |
 
 ## Tài nguyên Azure (region `japaneast`)
 
